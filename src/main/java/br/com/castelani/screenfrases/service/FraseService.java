@@ -2,6 +2,7 @@ package br.com.castelani.screenfrases.service;
 
 import br.com.castelani.screenfrases.dto.FraseDTO;
 import br.com.castelani.screenfrases.model.Frase;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -42,21 +43,23 @@ public class FraseService {
 
     // UPDATE (PUT)
     public FraseDTO atualizarFrase(Long id, FraseDTO dto) {
-        // Procura a frase pelo ID. Se encontrar, atualiza os dados.
-        Optional<Frase> fraseExistente = repositorio.findById(id);
+        Frase fraseAtualizada = repositorio.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Frase não encontrada!"));
 
-        if (fraseExistente.isPresent()) {
-            Frase fraseAtualizada = fraseExistente.get();
-            fraseAtualizada.setTitulo(dto.titulo());
-            fraseAtualizada.setFrase(dto.frase());
-            fraseAtualizada.setPersonagem(dto.personagem());
-            fraseAtualizada.setPoster(dto.poster());
+        fraseAtualizada.setTitulo(dto.titulo());
+        fraseAtualizada.setFrase(dto.frase());
+        fraseAtualizada.setPersonagem(dto.personagem());
+        fraseAtualizada.setPoster(dto.poster());
 
-            repositorio.save(fraseAtualizada);
-            return dto;
-        } else {
-            throw new RuntimeException("Frase não encontrada!");
-        }
+        repositorio.save(fraseAtualizada);
+
+        return new FraseDTO(
+                fraseAtualizada.getId(),
+                fraseAtualizada.getTitulo(),
+                fraseAtualizada.getFrase(),
+                fraseAtualizada.getPersonagem(),
+                fraseAtualizada.getPoster()
+        );
     }
 
     // DELETE (Exclusão lógica)
