@@ -2,6 +2,8 @@
 
 Um projeto full-stack desenvolvido para fornecer e exibir frases clássicas de filmes e séries de forma dinâmica. A aplicação consiste em uma API RESTful construída em **Java com Spring Boot** que consulta um banco de dados **PostgreSQL** para sortear frases, e uma interface web moderna e responsiva (Dark Mode / Estilo Cinema) desenvolvida com **HTML, JavaScript e Bootstrap**.
 
+link:
+[https://screenfrases-api.onrender.com/swagger-ui.html](https://screenfrases-api.onrender.com/swagger-ui.html)
 ---
 
 ## ✨ Funcionalidades
